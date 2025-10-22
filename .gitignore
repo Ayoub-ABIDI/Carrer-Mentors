@@ -1,0 +1,47 @@
+# Build results
+bin/
+obj/
+Debug/
+Release/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio temporary files
+.vs/
+.vscode/
+
+# Resharper
+_ReSharper*/
+
+# Rider IDE
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# SQL Server files
+*.mdf
+*.ldf
+*.ndf
+
+# Node modules (if frontend uses npm)
+node_modules/
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+*.backup
+
+# Publish folder
+publish/
+
+# Other temp files
+*.tmp
+*.temp

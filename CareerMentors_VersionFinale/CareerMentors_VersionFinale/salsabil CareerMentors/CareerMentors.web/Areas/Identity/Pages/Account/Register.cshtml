@@ -1,0 +1,107 @@
+﻿@page
+@model RegisterModel
+@{
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Sign Up</h2>
+                    <hr />
+                    <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                        <!-- First Name -->
+                        <div class="form-group mb-3">
+                            <label for="Input_FirstName" class="form-label">First Name</label>
+                            <input asp-for="Input.FirstName" class="form-control" id="Input_FirstName" placeholder="Enter your first name" />
+                            <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="form-group mb-3">
+                            <label for="Input_LastName" class="form-label">Last Name</label>
+                            <input asp-for="Input.LastName" class="form-control" id="Input_LastName" placeholder="Enter your last name" />
+                            <span asp-validation-for="Input.LastName" class="text-danger"></span>
+                        </div>
+                        <!-- Role Selection -->
+                        <div class="form-group mb-3">
+                            <label asp-for="Input.UserRole" class="form-label">Select Role</label>
+                            <select asp-for="Input.UserRole" class="form-control">
+                                <option value="">-- Are you ? --</option>
+                                <option value="Looking for Job ">Looking for Job</option>
+                                <option value="Posting a Job ">Posting a Job</option>
+                                <option value="">both"> Both </option>
+                            </select>
+                            <span asp-validation-for="Input.UserRole" class="text-danger"></span>
+                        </div>
+
+
+
+                        <!-- Email -->
+                        <div class="form-group mb-3">
+                            <label for="Input_Email" class="form-label">Email</label>
+                            <input asp-for="Input.Email" class="form-control" id="Input_Email" autocomplete="username" placeholder="name@example.com" aria-required="true" />
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group mb-3">
+                            <label for="Input_Password" class="form-label">Password</label>
+                            <input asp-for="Input.Password" class="form-control" id="Input_Password" autocomplete="new-password" placeholder="Create a password" aria-required="true" />
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="form-group mb-4">
+                            <label for="Input_ConfirmPassword" class="form-label">Confirm Password</label>
+                            <input asp-for="Input.ConfirmPassword" class="form-control" id="Input_ConfirmPassword" autocomplete="new-password" placeholder="Re-enter your password" aria-required="true" />
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center">
+                            <button id="registerSubmit" type="submit" class="w-100 btn btn-primary btn-lg">Register</button>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>Already have an account? <a href="/Identity/Account/Login">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <section>
+            <h3>Use another service to register.</h3>
+            <hr />
+            @{
+                if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                {
+                   
+                }
+                else
+                {
+                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                        <div>
+                            <p>
+                                @foreach (var provider in Model.ExternalLogins!)
+                                {
+                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                                }
+                            </p>
+                        </div>
+                    </form>
+                }
+            }
+        </section>
+    
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

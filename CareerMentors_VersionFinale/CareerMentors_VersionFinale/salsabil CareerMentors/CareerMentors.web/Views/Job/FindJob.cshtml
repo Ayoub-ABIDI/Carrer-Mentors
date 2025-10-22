@@ -1,0 +1,111 @@
+﻿@model IEnumerable<CareerMentors.BL.Entities.Job>
+
+@{
+    ViewData["Title"] = "Find a Job";
+}
+
+<style>
+    body {
+        background-image: url('/images/gradient-blue-abstract-background-smooth-dark-blue-with-black-vignette-studio_1258-66994.jpg');
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .container {
+        padding: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        color: white;
+        text-align: center;
+        font-size: 3rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+    }
+
+    .job-card {
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease, transform 0.3s ease;
+        overflow: hidden;
+    }
+
+    .job-card:hover {
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        transform: translateY(-5px);
+    }
+
+    .job-title {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #1976d2;
+        margin-bottom: 1rem;
+    }
+
+    .job-details {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-apply {
+        background-color: #1976d2;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 0.8rem 1.5rem;
+        text-decoration: none;
+        font-size: 1rem;
+        text-transform: uppercase;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-apply:hover {
+        background-color: #1565c0;
+        transform: scale(1.05);
+    }
+
+    .no-jobs-text {
+        font-size: 1.2rem;
+        color: #333;
+        text-align: center;
+        margin-top: 2rem;
+    }
+</style>
+
+<div class="container">
+    <h1>Find Your Dream Job</h1>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var job in Model)
+        {
+            <div class="job-card">
+                <h2 class="job-title">@job.JobTitle</h2>
+                <p class="job-details">
+                    <strong>Company:</strong> @job.Company <br />
+                    <strong>Location:</strong> @job.Location <br />
+                    <strong>Category:</strong> @job.Category <br />
+                    <strong>Job Nature:</strong> @job.JobNature <br />
+                    <span class="posted-on"><strong>Posted On:</strong> @job.PostedDate.ToString("MMMM dd, yyyy")</span>
+                </p>
+                <p class="description">@job.Description</p>
+                <a href="@Url.Action("ApplyJob", "Job", new { jobId = job.Id })" class="btn-apply">Apply Now</a>
+            </div>
+        }
+    }
+    else
+    {
+        <p class="no-jobs-text">No jobs found. Please check back later.</p>
+    }
+</div>

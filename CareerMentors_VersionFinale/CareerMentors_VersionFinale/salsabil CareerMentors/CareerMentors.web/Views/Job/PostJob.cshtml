@@ -1,0 +1,158 @@
+﻿@model CareerMentors.BL.Entities.Job
+
+@{
+    ViewData["Title"] = "Post a Job ";
+}
+
+<style>
+    body {
+        background-color: #ffffff; /* Keeps the body background white */
+        font-family: 'Arial', sans-serif;
+    }
+
+    .container {
+        background-image: url('/images/gradient-blue-abstract-background-smooth-dark-blue-with-black-vignette-studio_1258-66994.jpg');
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+
+    h1, h4, .form-label {
+        color: white; /* Makes the heading and labels white */
+    }
+
+    .card {
+        border: none;
+        background: #fff;
+        border-radius: 10px;
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    .form-control, .form-select {
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 0.8rem;
+    }
+
+    .form-label {
+        font-weight: bold;
+        color: #555;
+    }
+
+    button[type="submit"] {
+        background: #1976d2;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        padding: 0.8rem;
+        font-size: 1rem;
+        transition: background 0.3s;
+    }
+
+    button[type="submit"]:hover {
+        background: #1565c0;
+    }
+
+    .alert {
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        border-radius: 5px;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+</style>
+
+<div class="container my-5 py-5">
+    <h1 class="text-center mb-4">Post a Job</h1>
+    <h4 class="text-muted text-center mb-5">Share your job opportunity with potential candidates</h4>
+
+    <!-- Success Message -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success text-center" role="alert">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <form asp-action="PostJob">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="JobTitle" class="form-label">Job Title</label>
+                            <input asp-for="JobTitle" class="form-control" placeholder="Enter job title" />
+                            <span asp-validation-for="JobTitle" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Company" class="form-label">Company</label>
+                            <input asp-for="Company" class="form-control" placeholder="Enter company name" />
+                            <span asp-validation-for="Company" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Location" class="form-label">Location</label>
+                            <input asp-for="Location" class="form-control" placeholder="Enter job location" />
+                            <span asp-validation-for="Location" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Description" class="form-label">Job Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Write job description"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Category" class="form-label">Category</label>
+                            <select asp-for="Category" class="form-select">
+                                <option value="">Select a category</option>
+                                <option value="IT">IT</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Education">Education</option>
+                                <option value="Healthcare">Healthcare</option>
+                            </select>
+                            <span asp-validation-for="Category" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="JobNature" class="form-label">Job Nature</label>
+                            <select asp-for="JobNature" class="form-select">
+                                <option value="">Select job nature</option>
+                                <option value="Full Time">Full Time</option>
+                                <option value="Part Time">Part Time</option>
+                                <option value="Remote">Remote</option>
+                                <option value="Temporary">Temporary</option>
+                            </select>
+                            <span asp-validation-for="JobNature" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="PostedDate" class="form-label">Posted Date</label>
+                            <input asp-for="PostedDate" type="date" class="form-control" />
+                            <span asp-validation-for="PostedDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary w-100">Post Job</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Html.Partial("_ValidationScriptsPartial")
+}

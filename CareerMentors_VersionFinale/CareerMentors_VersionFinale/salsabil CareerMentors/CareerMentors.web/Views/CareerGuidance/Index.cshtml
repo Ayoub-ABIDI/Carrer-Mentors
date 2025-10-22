@@ -1,0 +1,58 @@
+﻿@model CareerMentors.web.Models.CareerGuidance.IndexModel
+
+@{
+    ViewData["Title"] = "Career Guidance";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // ✅ Ensure correct layout
+}
+
+<!-- Hero Section -->
+<div class="container mt-5">
+    <div class="jumbotron text-center bg-primary text-white p-5 rounded ">
+        <h1 class="display-4 text-white">Career Guidance Hub</h1>
+        <p class="lead text-white">Your roadmap to success! Find expert advice, resume tips, interview strategies, and career development resources.</p>
+    </div>
+
+    <!-- Sections with Icons and Images -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card shadow-lg">
+                <img src="https://collegeinfogeek.com/wp-content/uploads/2018/02/how-to-write-a-resume.jpg" class="card-img-top" alt="Resume Writing">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-file-alt"></i> Resume Writing Tips</h5>
+                    <p class="card-text">Craft a powerful resume that stands out! Learn formatting, keyword optimization, and best practices.</p>
+                    <a href="@Url.Action("ResumeTips", "CareerGuidance")" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-lg">
+                <img src="https://d3kqdc25i4tl0t.cloudfront.net/articles/content/10_524487_150811crazyinterviewquestions_hero.jpg" class="card-img-top" alt="Interview Preparation">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-comments"></i> Interview Preparation</h5>
+                    <p class="card-text">Ace your interviews with confidence! Discover tips on answering tough questions and body language.</p>
+                    <a href="@Url.Action("InterviewPrep", "CareerGuidance")" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-lg">
+                <img src="https://tse1.mm.bing.net/th?id=OIP.6JsVrbK31SdcjmTDVP251wAAAA&pid=Api&P=0&h=220" class="card-img-top" alt="Career Roadmaps">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-map-marked-alt"></i> Career Development Roadmaps</h5>
+                    <p class="card-text">Plan your career step by step with industry-specific roadmaps tailored for success.</p>
+                    <a href="@Url.Action("CareerRoadmaps", "CareerGuidance")" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-5">
+        <h2>Start Your Career Journey Today!</h2>
+        <p>Take the first step towards a successful future. Explore our resources, guides, and expert advice.</p>
+        <a href="#" class="btn btn-lg btn-success">Get Started</a>
+    </div>
+</div>
+

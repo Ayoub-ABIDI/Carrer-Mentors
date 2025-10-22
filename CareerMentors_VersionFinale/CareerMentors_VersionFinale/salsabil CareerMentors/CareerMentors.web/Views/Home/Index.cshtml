@@ -1,0 +1,142 @@
+﻿@using CareerMentors.DAL
+@using Microsoft.EntityFrameworkCore
+@inject CareerMentorsDbContext _context
+
+@{
+    ViewData["Title"] = "Home Page";
+
+    // Fetch dynamic statistics
+    var totalJobs = _context.Jobs.Count();
+    var totalUsers = _context.Users.Count();
+    var latestJobs = _context.Jobs
+        .OrderByDescending(j => j.PostedDate)
+        .Take(3)
+        .ToList();
+}
+
+<!-- Hero Section -->
+<div class="container-fluid p-5 text-white" style="background-color:#00264d;">
+    <div class="text-center">
+        <h1 class="display-4 fw-bold">Welcome to CareerMentors</h1>
+        <p class="lead">Empowering Careers, Connecting Talent with Opportunity.</p>
+        <a class="btn btn-light btn-lg mt-3" href="/Job/FindJob">Explore Jobs</a>
+        <a class="btn btn-outline-light btn-lg mt-3" href="/Job/PostJob">Post a Job</a>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="container my-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h4 class="text-primary">📄 Total Jobs Posted</h4>
+                    <p class="display-5 text-dark">@totalJobs</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h4 class="text-primary">👤 Total Registered Users</h4>
+                    <p class="display-5 text-dark">@totalUsers</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h4 class="text-primary">🌟 Jobs Posted This Week</h4>
+                    <p class="display-5 text-dark">
+                        @_context.Jobs.Count(j => j.PostedDate >= DateTime.Now.AddDays(-7))
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Jobs Section -->
+<div class="container my-5">
+    <h2 class="text-primary text-center mb-4">Featured Job Listings</h2>
+    <div class="row">
+        @foreach (var job in latestJobs)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title text-dark">@job.JobTitle</h5>
+                        <p class="card-text text-muted">
+                            <strong>Company:</strong> @job.Company <br />
+                            <strong>Location:</strong> @job.Location <br />
+                            <strong>Posted:</strong> @job.PostedDate.ToShortDateString()
+                        </p>
+                        <a href="/Job/Details/@job.Id" class="btn btn-primary btn-sm" style="background-color: #004080; border-color: #004080;">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- About Us Section -->
+<div class="container-fluid p-5" style="background-color: #f7f9fc;">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="text-primary">About CareerMentors</h2>
+            <p>
+                CareerMentors is your ultimate platform for discovering exciting job opportunities and connecting with top employers.
+                With our tailored solutions and expert guidance, we aim to bridge the gap between talent and opportunities.
+            </p>
+            <ul>
+                <li>🔍 Search for thousands of jobs in various categories.</li>
+                <li>📈 Stay updated with the latest career trends and insights.</li>
+                <li>💼 Enhance your profile and get hired faster.</li>
+            </ul>
+            <a  class="btn btn-outline-primary mt-3">Learn More</a>
+        </div>
+        <div class="col-md-6">
+            <img src="/Images/logo.png"  class="img-fluid rounded shadow-sm" />
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="container my-5">
+    <h2 class="text-primary text-center mb-4">What Our Users Say</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <p class="card-text">
+                        "CareerMentors helped me find my dream job within weeks! The platform is super intuitive and easy to use."
+                    </p>
+                    <p class="text-muted text-end">- Jane Doe, Software Developer</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <p class="card-text">
+                        "As an employer, I've found exceptional candidates through CareerMentors. Highly recommend!"
+                    </p>
+                    <p class="text-muted text-end">- John Smith, HR Manager</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <p class="card-text">
+                        "The career guidance articles and roadmaps on CareerMentors have been incredibly helpful for shaping my career."
+                    </p>
+                    <p class="text-muted text-end">- Emily Carter, Data Scientist</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+       
+                
